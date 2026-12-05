@@ -1,0 +1,5 @@
+# Claude working files
+.claude/
+
+# macOS
+.DS_Store
