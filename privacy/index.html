@@ -46,8 +46,10 @@
         <li>The songs made from them: title, lyrics and audio.</li>
         <li>Your votes.</li>
         <li>An anonymous account id. We never ask for your email, phone number or real identity.</li>
+        <li>If you host and buy rounds in the app: a record of each purchase and your balance of rounds.</li>
       </ul>
-      <p>Everything is stored with Supabase, our database and file host. Only players in the same party can see a party's names, songs and votes.</p>
+      <p>Party data is stored with Supabase, our database and file host. Only players in the same party can see a party's names, songs and votes.</p>
+      <p>After the party, the host can save a recap on their iPhone. It includes player names, song titles, credits and results. The recap leaves out typed facts, lyrics and recordings. The host can delete it in My Parties. Deleting the party from our servers does not remove that local copy.</p>
 
       <h2>AI services</h2>
       <p>To make each song, your facts are sent to two AI services:</p>
@@ -58,9 +60,10 @@
       <p>They receive only what is needed to make the song, not your account id.</p>
 
       <h2>Usage statistics</h2>
-      <p>We use <strong>TelemetryDeck</strong> to count how the game is used, for example how many parties start, how many songs are made and how many fail. It receives:</p>
+      <p>If you allow it, we use <strong>TelemetryDeck</strong> to count how the game is used, for example how many parties start, how many songs are made and how many fail. Statistics are off until you turn them on, and the game works the same without them. Hosts change this in the app, in Settings, under Privacy &amp; Legal. Guests change it on the <a href="https://pop-roast.pages.dev/privacy">guest privacy page</a>. It receives:</p>
       <ul>
-        <li>Which step happened (a party started, facts were sent, a song was ready or failed, a song played, a vote was cast, a party ended), with counts and menu choices such as genre, style or song language.</li>
+        <li>Which step happened (a party or a round started, joining worked or failed, facts were sent, a song was ready or failed, a song played, a vote was cast, a party ended, the screen for buying rounds opened), with counts and menu choices such as genre, style or song language.</li>
+        <li>In the host app, when someone opens My Parties, views a recap or song details, saves or deletes a recap, or opens storage settings. Counts are grouped into ranges. We record whether audio is available, without song titles or party details.</li>
         <li>In the app, the app version, device model and system version.</li>
         <li>A random id that TelemetryDeck scrambles before it is stored. On the guest web page the id is forgotten when you close the tab.</li>
       </ul>
@@ -76,17 +79,23 @@
       </ul>
       <p>It never receives names, facts, lyrics, votes, screenshots or anything you type, and it does not link this data to you.</p>
 
+      <h2>Purchases</h2>
+      <p>Hosts can buy rounds in the app. Apple handles the payment, so we never see your card or your name. We keep a record of each purchase (Apple's transaction id, the pack and the date) and your balance of rounds, linked to your anonymous account id, so the rounds you paid for stay yours and refunds work. Apple also lets us remember that a device has used its free party, without telling us which device it is. Guests never pay and have no purchase records.</p>
+
       <h2>This website</h2>
       <p>This website, poproast.app, uses <strong>Cloudflare Web Analytics</strong>. It uses no cookies, does not track people across sites, and only counts visits and how fast pages load.</p>
 
       <h2>What we don't do</h2>
       <p>No ads, no tracking, no selling of data.</p>
 
-      <h2>Deleting your data</h2>
-      <p>Email <a href="mailto:support@poproast.app">support@poproast.app</a> with your party's room code and we will delete that party's names, prompts, songs and votes.</p>
+      <h2>How long we keep it</h2>
+      <p>We delete a party from our servers 30 days after its last activity: names, facts, songs, lyrics, audio and votes. The anonymous accounts behind it are deleted when they have not been used for 30 days, unless they hold purchases or rounds.</p>
 
-      <h2>Children</h2>
-      <p>Pop Roast is not meant for children under 13.</p>
+      <h2>Deleting your data</h2>
+      <p>Email <a href="mailto:support@poproast.app">support@poproast.app</a> with your party's room code and we will delete that party's names, prompts, songs and votes. Purchase records and your balance of rounds are kept.</p>
+
+      <h2>Age</h2>
+      <p>Pop Roast is for people aged 18 or older. We ask everyone who hosts or joins on their own phone to confirm this once. The answer stays on that device: we do not ask for a birth date or an ID. If you think someone under 18 has used Pop Roast, email <a href="mailto:support@poproast.app">support@poproast.app</a> and we will delete the party.</p>
     </article>
   </main>
 
