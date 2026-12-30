@@ -26,6 +26,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/script.js"></script>
+  <script type="module" src="/disco.js"></script>
 </head>
 <body>
   <header class="nav">
@@ -62,14 +63,20 @@
         <div class="phone side right"><img src="/assets/screen-05-voting.webp" alt="" width="660" height="1434"></div>
         <div class="phone main"><img src="/assets/screen-04-playing.webp" alt="" width="660" height="1434" fetchpriority="high"></div>
         <span class="chip chip-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-        <span class="chip chip-spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
-        <span class="chip chip-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
+        <span class="chip chip-disco"><img src="/assets/disco-ball.webp" alt="" width="336" height="336"></span>
       </div>
     </section>
 
-    <div class="tape" aria-hidden="true">
-      <div class="tape-track">
-        <div class="tape-group"><span>Pop</span><span>Country</span><span>Rock</span><span>Rap</span><span>Disco</span><span>Ballad</span><span>Punk</span><span>Reggae</span></div>
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape-humour">
+        <div class="tape-track">
+          <div class="tape-group"><span>Warm</span><span>Dry British</span><span>American hype</span><span>Deadpan country</span></div>
+        </div>
+      </div>
+      <div class="tape tape-genres">
+        <div class="tape-track">
+          <div class="tape-group"><span>Pop</span><span>Country</span><span>Rock</span><span>Rap</span><span>Disco</span><span>Ballad</span><span>Punk</span><span>Reggae</span></div>
+        </div>
       </div>
     </div>
 
@@ -121,7 +128,11 @@
       <div class="faq-list" data-reveal>
         <details>
           <summary>Do guests need the app?</summary>
-          <p>No. Only the host needs the app. Everyone else scans the QR code and plays in their phone's browser, with no install and no account.</p>
+          <p>No. Guests scan the QR code and play in their phone’s browser. You don’t need to sign up or share an email address. Pop Roast assigns you a random account ID.</p>
+        </details>
+        <details>
+          <summary>Who sees what I write?</summary>
+          <p>Other players can hear details from your stories in the song. They can’t read your original entry. Anthropic checks the facts and writes the lyrics. ElevenLabs turns the lyrics into audio. <a href="/privacy/#ai">See what we share and how to withdraw permission.</a></p>
         </details>
         <details>
           <summary>How long is a song?</summary>
@@ -137,7 +148,7 @@
         </details>
         <details>
           <summary>How mean does it get?</summary>
-          <p>Friendly roasts only. Songs tease habits and stories, never looks, health or anything sensitive. Every song is checked before it plays, and the host can skip or report any song.</p>
+          <p>Aim for funny habits and shared stories. We check facts and lyrics and can leave out sensitive details. The host can skip or report any song.</p>
         </details>
       </div>
     </section>

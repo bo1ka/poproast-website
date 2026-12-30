@@ -37,65 +37,64 @@
   <main class="sheet">
     <article class="doc">
       <h1>Privacy</h1>
-      <p class="lead">Pop Roast is a party game. This page explains what it stores and who it shares it with.</p>
+      <p class="lead">Pop Roast turns stories about friends into songs. This notice covers the iPhone host app and the guest website.</p>
+
+      <h2>What other players can see</h2>
+      <p>People in your party can see your display name, read the lyrics, hear the songs and see the voting results. The game keeps your original submission private from other players, but a song can repeat names and details from it. Only share stories the person has agreed to share.</p>
+      <p>The host can save a recap on their iPhone with player names, song titles, credits and results. It leaves out the original facts, lyrics and recordings. The host can delete it in My Parties. Deleting the party from our servers leaves that local copy in place.</p>
+
+      <h2 id="ai">How we make a song</h2>
+      <p>Before you first host or join, we ask to share information for songs you write and songs others write about you. You can go back without starting or joining. We remember your permission for future parties on this iPhone or in this browser for the same account and notice. Usage statistics are a separate choice.</p>
+      <p>To stop sharing for one party, choose <strong>End party</strong> as host or <strong>Leave room</strong> as guest. Your AI permission stays in place for future parties. Closing the app or tab alone keeps the party open.</p>
+      <p>To withdraw for future parties too, choose <strong>Withdraw AI permission</strong>. On iPhone, use Settings under Privacy &amp; Legal or the party’s More menu. As a guest, open the <a href="https://pop-roast.pages.dev/">Join screen or your party</a> in the browser you used to play. Withdrawing ends the host’s party for everyone or takes the guest out of that party. We’ll ask again next time.</p>
+      <p>Stay connected until you see the results as host or the Join screen as guest. If closing fails, retry. New requests about you may continue until the server confirms. We can’t recall requests already sent or erase existing songs by withdrawing permission.</p>
+      <p>Your device saves the notice version and your random account ID. The server keeps guest permission times and notice version with the player record until we delete the party.</p>
+      <p>We receive your facts and song choices when you submit. If the timer runs out while you’re writing, the game can send a completed first draft automatically. If you get another try, only tapping <strong>Send new facts</strong> submits the replacement.</p>
+      <ul>
+        <li><strong>Anthropic</strong> checks your facts, including replacements. Claude uses the facts that pass, the chosen player’s name, how they want to be referred to and your song settings to write the lyrics. It then checks the lyrics.</li>
+        <li><strong>ElevenLabs</strong> receives the lyrics and style instructions to make the audio. We leave the original list of facts out of that request.</li>
+      </ul>
+      <p>We leave your account ID out of both requests. Anthropic’s <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">commercial API</a> excludes inputs and outputs from training by default. On 30 December 2026 we <a href="https://elevenlabs.io/docs/help-center/legal/is-my-data-used-to-improve-eleven-labs-ai-models">opted out of ElevenLabs model training</a> for new submissions. That choice does not undo any earlier use or delete past requests.</p>
 
       <h2>What we store</h2>
-      <ul>
-        <li>The name you type when you join a party.</li>
-        <li>The facts and stories you write, with the genre and style you pick.</li>
-        <li>The songs made from them: title, lyrics and audio.</li>
-        <li>Your votes.</li>
-        <li>An anonymous account id. We never ask for your email, phone number or real identity.</li>
-        <li>If you host and buy rounds in the app: a record of each purchase and your balance of rounds.</li>
-      </ul>
-      <p>Party data is stored with Supabase, our database and file host. Only players in the same party can see a party's names, songs and votes.</p>
-      <p>After the party, the host can save a recap on their iPhone. It includes player names, song titles, credits and results. The recap leaves out typed facts, lyrics and recordings. The host can delete it in My Parties. Deleting the party from our servers does not remove that local copy.</p>
-
-      <h2>AI services</h2>
-      <p>To make each song, your facts are sent to two AI services:</p>
-      <ul>
-        <li><strong>Anthropic</strong> (Claude) writes the lyrics from your facts and the name of the person the song is about.</li>
-        <li><strong>ElevenLabs</strong> records the song from those lyrics.</li>
-      </ul>
-      <p>They receive only what is needed to make the song, not your account id.</p>
-
-      <h2>Usage statistics</h2>
-      <p>If you allow it, we use <strong>TelemetryDeck</strong> to count how the game is used, for example how many parties start, how many songs are made and how many fail. Statistics are off until you turn them on, and the game works the same without them. Hosts change this in the app, in Settings, under Privacy &amp; Legal. Guests change it on the <a href="https://pop-roast.pages.dev/privacy">guest privacy page</a>. It receives:</p>
-      <ul>
-        <li>Which step happened (a party or a round started, joining worked or failed, facts were sent, a song was ready or failed, a song played, a vote was cast, a party ended, the screen for buying rounds opened), with counts and menu choices such as genre, style or song language.</li>
-        <li>In the host app, when someone opens My Parties, views a recap or song details, saves or deletes a recap, or opens storage settings. Counts are grouped into ranges. We record whether audio is available, without song titles or party details.</li>
-        <li>In the app, the app version, device model and system version.</li>
-        <li>A random id that TelemetryDeck scrambles before it is stored. On the guest web page the id is forgotten when you close the tab.</li>
-      </ul>
-      <p>It never receives names, facts, lyrics, votes for a specific person or anything you type. TelemetryDeck uses no cookies and does not link this data to you. Test parties send nothing.</p>
-
-      <h2>Crash reports</h2>
-      <p>The app uses <strong>Sentry</strong> to tell us when it crashes or hits an error, and how fast it runs. Sentry stores this data in the EU. It receives:</p>
-      <ul>
-        <li>Where in the app's code a crash or error happened.</li>
-        <li>The app version, device model and system version.</li>
-        <li>For some sessions, how long the app took to start, open screens and reach our servers, with the server address but not what was sent.</li>
-        <li>A random id for the app install, so we can tell how many devices a crash affects.</li>
-      </ul>
-      <p>It never receives names, facts, lyrics, votes, screenshots or anything you type, and it does not link this data to you.</p>
-
-      <h2>Purchases</h2>
-      <p>Hosts can buy rounds in the app. Apple handles the payment, so we never see your card or your name. We keep a record of each purchase (Apple's transaction id, the pack and the date) and your balance of rounds, linked to your anonymous account id, so the rounds you paid for stay yours and refunds work. Apple also lets us remember that a device has used its free party, without telling us which device it is. Guests never pay and have no purchase records.</p>
-
-      <h2>This website</h2>
-      <p>This website, poproast.app, uses <strong>Cloudflare Web Analytics</strong>. It uses no cookies, does not track people across sites, and only counts visits and how fast pages load.</p>
-
-      <h2>What we don't do</h2>
-      <p>No ads, no tracking, no selling of data.</p>
+      <p>We use <strong>Supabase</strong> to run the game. It creates a random account ID so you can play without providing an email address or phone number. We link your player record to that ID. Party records include display names, optional pronouns, rounds, song choices, songs and votes.</p>
+      <p>The host can see who’s connected. Switching away from a browser tab can make you appear offline. Return to the party tab to reconnect.</p>
+      <p>Your iPhone or guest browser remembers your display name and optional pronouns. On iPhone, <strong>Delete Local Data</strong> in Settings under Privacy &amp; Legal clears saved recaps and preferences, including AI permission and your usage statistics choice. You keep your remaining rounds. Server records follow the retention periods below.</p>
+      <p>When you join in a browser, <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare Turnstile</a> checks for automated traffic using your IP address and information about your browser. The tab saves your first draft so you can reload it. It clears the draft when you submit, leave or move past writing. A replacement draft stays in memory and disappears if you reload, cancel or run out of time.</p>
 
       <h2>How long we keep it</h2>
-      <p>We delete a party from our servers 30 days after its last activity: names, facts, songs, lyrics, audio and votes. The anonymous accounts behind it are deleted when they have not been used for 30 days, unless they hold purchases or rounds.</p>
+      <ul>
+        <li><strong>Facts.</strong> Our server stores the first submission privately while it makes your song. It drops rejected facts after screening and clears the rest when the song is ready or writing closes. Abandoned submissions normally clear in 15 to 20 minutes. We process replacement facts without saving them in our database.</li>
+        <li><strong>Parties.</strong> We delete the remaining party records, including names, songs, lyrics, audio and votes, after 30 days of inactivity. We also delete accounts after 30 days of inactivity unless they hold purchases or rounds.</li>
+        <li><strong>AI services.</strong> Our cleanup covers our own party records. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic</a> generally deletes API inputs and outputs within 30 days, with exceptions. <a href="https://elevenlabs.io/privacy-policy">ElevenLabs</a> has its own retention rules.</li>
+      </ul>
 
-      <h2>Deleting your data</h2>
-      <p>Email <a href="mailto:support@poproast.app">support@poproast.app</a> with your party's room code and we will delete that party's names, prompts, songs and votes. Purchase records and your balance of rounds are kept.</p>
+      <h2>Purchases</h2>
+      <p>Only hosts buy rounds. Apple handles payment and keeps your card details private. We keep the transaction ID, pack, date, refunds and round balance with your account ID so we can restore rounds and handle refunds. Apple’s DeviceCheck helps us tell whether a device has used its free party.</p>
+
+      <h2>Optional usage statistics</h2>
+      <p>If you turn on Usage Statistics, <strong>TelemetryDeck</strong> helps us understand which features people use and where they get stuck. The game works with this setting off.</p>
+      <p>We send events such as joining a party, starting a round, submitting facts, playing a song, voting, opening the paywall or managing a recap. Events can include counts, menu choices and failure categories. They exclude player names, the text you enter, song titles, lyrics and who you voted for.</p>
+      <p>TelemetryDeck uses a scrambled identifier. The guest browser uses a random ID for the tab. The app uses an installation ID and also reports the app version, device model and system version.</p>
+      <p>Hosts can change this setting in the app under Settings → Privacy &amp; Legal. Guests can change it on the <a href="https://pop-roast.pages.dev/privacy">guest privacy page</a> in the browser they use to play.</p>
+
+      <h2>Server activity and diagnostics</h2>
+      <p>These checks also run when Usage Statistics is off.</p>
+      <ul>
+        <li>We use game and purchase records to count active players, rounds, votes, song outcomes and pack sales. We group balance checks by account ID to estimate app opens. Server logs can contain that ID and a country estimated from your internet connection. We count entries by country. Our dashboard shows totals.</li>
+        <li>The iPhone app uses <strong>Sentry</strong> to diagnose crashes, errors and slowdowns. Reports can include an installation ID, approximate location, device model, software versions, error details and timing for app launches, screens and server requests. The ID can link reports from the same installation. We use Sentry’s EU region and disable screenshots and session replay.</li>
+      </ul>
+      <p>We don’t sell your data, show ads or track you across other companies’ apps and sites for advertising.</p>
+
+      <h2>This website</h2>
+      <p>On poproast.app we use <strong>Cloudflare Web Analytics</strong> to count visits and measure page load times without cookies or cross-site tracking.</p>
 
       <h2>Age</h2>
-      <p>Pop Roast is for people aged 18 or older. We ask everyone who hosts or joins on their own phone to confirm this once. The answer stays on that device: we do not ask for a birth date or an ID. If you think someone under 18 has used Pop Roast, email <a href="mailto:support@poproast.app">support@poproast.app</a> and we will delete the party.</p>
+      <p>Pop Roast is for adults aged 18 or older. Your confirmation stays on your device. We don’t ask for a birth date or identity document. If you think someone under 18 has played, contact us so we can delete the party.</p>
+
+      <h2>Support and deletion</h2>
+      <p>Email <a href="mailto:support@poproast.app">support@poproast.app</a> with the room code to request party deletion, including if someone wrote about you. We keep purchase records and unused rounds. Please leave private stories out of your email.</p>
+      <p>If you report a song, you can review the room code, song title and song ID before sending. If you email us, we use your address and the details you send to handle your request.</p>
     </article>
   </main>
 

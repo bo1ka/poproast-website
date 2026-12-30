@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
       new IntersectionObserver(
         ([entry]) => nav.classList.toggle("past-hero", !entry.isIntersecting),
         { rootMargin: "-80px 0px 0px 0px" }
-      ).observe(hero);
+      ).observe(hero.querySelector(".hero-copy") || hero);
     } else {
       nav.classList.add("past-hero");
     }
@@ -52,15 +52,29 @@ document.addEventListener("DOMContentLoaded", () => {
     items.forEach((item) => tracker.observe(item));
   }
 
-  const track = document.querySelector(".tape-track");
-  if (track) {
-    const group = track.firstElementChild;
-    const width = group.offsetWidth;
-    if (width) {
-      const copies = Math.ceil(Math.max(innerWidth, 2600) / width) + 1;
-      for (let i = 0; i < copies; i++) track.append(group.cloneNode(true));
-      track.style.setProperty("--shift", `-${width}px`);
-      track.classList.add(calm ? "filled" : "run");
+  const tapes = document.querySelector(".tapes");
+  if (tapes) {
+    const tracks = tapes.querySelectorAll(".tape-track");
+    const genres = tapes.querySelector(".tape-genres .tape-group");
+    const fitTapes = () => {
+      const speed = genres.offsetWidth / 22;
+      if (!speed) return;
+      for (const track of tracks) {
+        const group = track.firstElementChild;
+        const width = group.offsetWidth;
+        if (!width) continue;
+        const copies = Math.ceil(track.parentElement.clientWidth / width) + 1;
+        while (track.childElementCount < copies) track.append(group.cloneNode(true));
+        track.style.setProperty("--shift", `-${100 / track.childElementCount}%`);
+        track.style.setProperty("--duration", `${width / speed}s`);
+        track.classList.add("run");
+      }
+    };
+    fitTapes();
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(fitTapes);
+      observer.observe(tapes);
+      for (const track of tracks) observer.observe(track.firstElementChild);
     }
   }
 
